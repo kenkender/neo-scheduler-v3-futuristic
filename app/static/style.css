@@ -1,0 +1,108 @@
+:root{
+  --bg:#0a0e1a;
+  --card:#141a36;
+  --accent:#00e5ff;
+  --accent-2:#9c6bff;
+  --text:#f8faff;      /* สีตัวอักษรหลัก */
+  --muted:#cbd3ff;     /* สีข้อความรอง */
+}
+
+html, body {
+  background: radial-gradient(circle at top, #0b1020 0%, #080c18 100%);
+  color: var(--text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+  background: linear-gradient(90deg, #121b3e, #0e1430);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 0 15px rgba(0,229,255,.2);
+}
+
+.navbar-brand { color: var(--text) !important; letter-spacing: .5px; }
+
+.card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,.1);
+  backdrop-filter: blur(8px);
+  border-radius: 18px;
+  box-shadow: 0 0 20px rgba(0,229,255,.08);
+}
+
+label, .form-label, .card-title, .form-check-label {
+  color: var(--text) !important;
+}
+
+.form-control, .form-select {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #6d95fb !important;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.25rem rgba(0,229,255,.25);
+}
+
+::placeholder {
+  color: #dee4ff !important;
+  opacity: 1;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border: 0;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba(0,229,255,.25);
+}
+
+.btn-outline-secondary {
+  color: #dbe3ff;
+  border-color: rgba(255,255,255,.3);
+}
+
+.table {
+  color: var(--text);
+}
+.table thead th {
+  color: #486ea7 !important;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+  font-weight: 600;
+}
+.table tbody td {
+  color: #fd60af;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.form-text { color: var(--muted); }
+
+.badge-glow {
+  background: rgba(94,240,255,.12);
+  color: var(--accent);
+  border: 1px solid rgba(94,240,255,.35);
+}
+
+.shadow-neon {
+  box-shadow: 0 10px 30px rgba(94,240,255,.15), inset 0 0 0 1px rgba(255,255,255,.06);
+}
+
+hr {
+  border-color: rgba(255,255,255,.1);
+}
+
+/* === Fix white text on white background inside tables === */
+.table input, 
+.table select, 
+.table textarea {
+  color: #0a0a0a !important;        /* ตัวอักษรเป็นสีดำเข้ม */
+  background-color: #ffffff !important;  /* พื้นหลังขาว */
+}
+
+/* เพิ่ม contrast ให้ดูสะอาดตา */
+.table input:focus, 
+.table select:focus, 
+.table textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.15rem rgba(0,229,255,.25);
+}

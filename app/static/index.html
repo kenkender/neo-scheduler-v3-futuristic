@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Room Support Assignment — Neo UI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container-fluid">
+        <span class="navbar-brand fw-semibold">🛸 Neo Scheduler</span>
+      </div>
+    </nav>
+
+    <main class="container py-4">
+      <ul class="nav nav-tabs" id="mainTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="staff-tab" data-bs-toggle="tab" data-bs-target="#tab-staff" type="button" role="tab">เจ้าหน้าที่</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="rooms-tab" data-bs-toggle="tab" data-bs-target="#tab-rooms" type="button" role="tab">ห้องประชุม</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="meetings-tab" data-bs-toggle="tab" data-bs-target="#tab-meetings" type="button" role="tab">ตารางประชุม</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="assignments-tab" data-bs-toggle="tab" data-bs-target="#tab-assignments" type="button" role="tab">จัดเวร & สรุปผล</button>
+        </li>
+      </ul>
+
+      <div class="tab-content pt-3">
+        <div class="tab-pane fade show active" id="tab-staff" role="tabpanel">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="card shadow-neon">
+                <div class="card-body">
+                  <h5 class="card-title">เพิ่มเจ้าหน้าที่</h5>
+                  <div class="mb-2">
+                    <label class="form-label">ชื่อ-นามสกุล</label>
+                    <input id="staff-name" class="form-control" placeholder="เช่น สมชาย ใจดี">
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label">แผนก/ฝ่าย</label>
+                    <input id="staff-dept" class="form-control" placeholder="เช่น ฝ่ายเทคนิค">
+                  </div>
+                  <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="staff-active" checked>
+                    <label class="form-check-label" for="staff-active">Active</label>
+                  </div>
+                  <button class="btn btn-primary w-100" id="btn-add-staff">บันทึก</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-8">
+              <div class="card shadow-neon">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">รายชื่อเจ้าหน้าที่</h5>
+                    <button class="btn btn-outline-secondary btn-sm" id="btn-refresh-staff">รีเฟรช</button>
+                  </div>
+                  <div class="table-responsive mt-3">
+                    <table class="table table-sm table-hover align-middle">
+                      <thead><tr><th>ID</th><th>ชื่อ</th><th>แผนก</th><th>Active</th><th>การกระทำ</th></tr></thead>
+                      <tbody id="staff-table"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="tab-rooms" role="tabpanel">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="card shadow-neon">
+                <div class="card-body">
+                  <h5 class="card-title">เพิ่มห้องประชุม</h5>
+                  <div class="mb-2">
+                    <label class="form-label">ชื่อห้อง</label>
+                    <input id="room-name" class="form-control" placeholder="เช่น Conf A">
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label">ชั้น</label>
+                    <input id="room-floor" class="form-control" placeholder="เช่น 3">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">ฝ่าย/แผนก</label>
+                    <input id="room-section" class="form-control" placeholder="เช่น ฝ่ายอำนวยการ">
+                  </div>
+                  <button class="btn btn-primary w-100" id="btn-add-room">บันทึก</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-8">
+              <div class="card shadow-neon">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">รายชื่อห้องประชุม</h5>
+                    <button class="btn btn-outline-secondary btn-sm" id="btn-refresh-rooms">รีเฟรช</button>
+                  </div>
+                  <div class="table-responsive mt-3">
+                    <table class="table table-sm table-hover align-middle">
+                      <thead><tr><th>ID</th><th>ห้อง</th><th>ชั้น</th><th>ฝ่าย</th><th>การกระทำ</th></tr></thead>
+                      <tbody id="rooms-table"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="tab-meetings" role="tabpanel">
+          <div class="row g-3">
+            <div class="col-md-5">
+              <div class="card shadow-neon">
+                <div class="card-body">
+                  <h5 class="card-title">เพิ่มตารางประชุม</h5>
+                  <div class="mb-2">
+                    <label class="form-label">เรื่อง/หัวข้อ</label>
+                    <input id="meet-title" class="form-control" placeholder="เช่น ประชุมสรุปรายสัปดาห์">
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label">วันที่</label>
+                    <input id="meet-date" type="date" class="form-control">
+                  </div>
+                  <div class="row">
+                    <div class="col">
+                      <label class="form-label">เริ่ม</label>
+                      <div class="d-flex gap-2">
+                        <select id="meet-start-hh" class="form-select" style="max-width:120px"></select>
+                        <select id="meet-start-mm" class="form-select" style="max-width:120px"></select>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <label class="form-label">สิ้นสุด</label>
+                      <div class="d-flex gap-2">
+                        <select id="meet-end-hh" class="form-select" style="max-width:120px"></select>
+                        <select id="meet-end-mm" class="form-select" style="max-width:120px"></select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mt-2">
+                    <label class="form-label">ห้อง</label>
+                    <select id="meet-room" class="form-select"></select>
+                    <div id="meet-room-meta" class="form-text">ชั้น: — , ฝ่าย: —</div>
+                  </div>
+                  <button class="btn btn-primary w-100 mt-3" id="btn-add-meeting">บันทึก</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-7">
+              <div class="card shadow-neon">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">ตารางประชุมทั้งหมด</h5>
+                    <button class="btn btn-outline-secondary btn-sm" id="btn-refresh-meetings">รีเฟรช</button>
+                  </div>
+                  <div class="table-responsive mt-3">
+                    <table class="table table-sm table-hover align-middle">
+                      <thead>
+                        <tr><th>ID</th><th>เรื่อง</th><th>วันที่</th><th>เริ่ม</th><th>จบ</th><th>ห้อง</th><th>ชั้น</th></tr>
+                      </thead>
+                      <tbody id="meetings-table"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="tab-assignments" role="tabpanel">
+          <div class="card shadow-neon mb-3">
+            <div class="card-body">
+              <h5 class="card-title">รันจัดเวร</h5>
+              <div class="row g-2">
+                <div class="col-md-3">
+                  <label class="form-label">จากวันที่</label>
+                  <input id="run-from" type="date" class="form-control">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">ถึงวันที่</label>
+                  <input id="run-to" type="date" class="form-control">
+                </div>
+                <div class="col-md-3 d-grid">
+                  <label class="form-label invisible">x</label>
+                  <button class="btn btn-primary" id="btn-run">รันจัดเวร</button>
+                </div>
+                <div class="col-md-3 d-grid">
+                  <label class="form-label invisible">x</label>
+                  <button class="btn btn-outline-secondary" id="btn-refresh-assign">รีเฟรชสรุป</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card shadow-neon">
+            <div class="card-body">
+              <h5 class="card-title">สรุปผลการจัดเวร</h5>
+              <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle">
+                  <thead><tr><th>วันที่</th><th>เริ่ม</th><th>จบ</th><th>ห้อง</th><th>ชั้น</th><th>เรื่อง</th><th>เจ้าหน้าที่</th></tr></thead>
+                  <tbody id="assign-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/script.js"></script>
+  </body>
+</html>
