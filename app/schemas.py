@@ -45,6 +45,13 @@ class MeetingCreate(BaseModel):
     end_time: datetime.time
     room_id: int
 
+class MeetingUpdate(BaseModel):
+    title: Optional[str] = None
+    date: Optional[datetime.date] = None
+    start_time: Optional[datetime.time] = None
+    end_time: Optional[datetime.time] = None
+    room_id: Optional[int] = None
+
 class MeetingOut(BaseModel):
     id: int
     title: str

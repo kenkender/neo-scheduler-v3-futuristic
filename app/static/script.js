@@ -131,9 +131,17 @@ async function refreshMeetings(){
   const rows = await getJSON(api.meetings);
   const tb = document.getElementById('meetings-table');
   tb.innerHTML = rows.map(r=>`<tr>
-    <td>${r.id}</td><td>${r.title}</td><td>${r.date}</td>
-    <td>${r.start_time}</td><td>${r.end_time}</td>
-    <td>${r.room_name}</td><td>${r.room_floor || ''}</td>
+    <td>${r.id}</td>
+    <td>${r.title}</td>
+    <td>${r.date}</td>
+    <td>${r.start_time}</td>
+    <td>${r.end_time}</td>
+    <td>${r.room_name}</td>
+    <td>${r.room_floor || ''}</td>
+    <td>
+      <button class="btn btn-sm btn-outline-primary me-1" data-action="edit-meeting" data-id="${r.id}">แก้ไข</button>
+      <button class="btn btn-sm btn-outline-danger" data-action="delete-meeting" data-id="${r.id}">ลบ</button>
+    </td>
   </tr>`).join('');
 }
 
@@ -282,6 +290,57 @@ document.addEventListener('DOMContentLoaded', async ()=>{
     await refreshMeetings();
   });
 
+  // ✅ เพิ่มส่วนนี้ต่อท้าย
+  document.getElementById('meetings-table').addEventListener('click', async (e)=>{
+    const btn = e.target.closest('button[data-action]'); if(!btn) return;
+    const id = btn.getAttribute('data-id');
+    const action = btn.getAttribute('data-action');
+
+    if(action === 'delete-meeting'){
+      if(!confirm('ยืนยันการลบตารางประชุมนี้?')) return;
+      await del(`${api.meetings}/${id}`);
+      toast('ลบตารางประชุมแล้ว');
+      await refreshMeetings();
+      await refreshAssignments();
+      return;
+    }
+
+    if(action === 'edit-meeting'){
+      const rows = await getJSON(api.meetings);
+      const row = rows.find(x => String(x.id) === String(id));
+      if(!row){ toast('ไม่พบข้อมูล'); return; }
+
+      const title   = prompt('เรื่อง/หัวข้อ', row.title); if(title===null) return;
+      const date    = prompt('วันที่ (YYYY-MM-DD)', row.date); if(date===null) return;
+
+      const [sh, sm] = String(row.start_time).slice(0,5).split(':');
+      const [eh, em] = String(row.end_time).slice(0,5).split(':');
+
+      const newSh = prompt('ชั่วโมงเริ่ม (00-23)', sh); if(newSh===null) return;
+      const newSm = prompt('นาทีเริ่ม (00-59)', sm);    if(newSm===null) return;
+      const newEh = prompt('ชั่วโมงสิ้นสุด (00-23)', eh); if(newEh===null) return;
+      const newEm = prompt('นาทีสิ้นสุด (00-59)', em);    if(newEm===null) return;
+
+      const list = roomsCache.map(r=>`${r.id}:${r.name}`).join(', ');
+      const roomStr = prompt(`room_id (เลือกจาก ${list})`, row.room_id); if(roomStr===null) return;
+      const room_id = parseInt(roomStr, 10);
+
+      const start_time = `${String(newSh).padStart(2,'0')}:${String(newSm).padStart(2,'0')}:00`;
+      const end_time   = `${String(newEh).padStart(2,'0')}:${String(newEm).padStart(2,'0')}:00`;
+
+      if (`${newSh}${newSm}` >= `${newEh}${newEm}`) {
+        toast('เวลาเริ่มต้องน้อยกว่าเวลาสิ้นสุด');
+        return;
+      }
+
+      await putJSON(`${api.meetings}/${id}`, { title, date, start_time, end_time, room_id });
+      toast('บันทึกการแก้ไขแล้ว');
+      await refreshMeetings();
+      await refreshAssignments();
+    }
+  });
+
+ // โหลดข้อมูลเริ่มต้น
   fillTimeSelects();
   await refreshStaff();
   await refreshRooms();

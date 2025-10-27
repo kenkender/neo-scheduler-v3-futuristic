@@ -53,3 +53,32 @@ def list_meetings(db: Session = Depends(get_db)):
             )
         )
     return out
+
+@router.put("/{meeting_id}", response_model=schemas.MeetingOut)
+def update_meeting(meeting_id: int, payload: schemas.MeetingUpdate, db: Session = Depends(get_db)):
+    m = db.query(models.Meeting).get(meeting_id)
+    if not m:
+        raise HTTPException(status_code=404, detail="Meeting not found")
+    # ตรวจว่าห้องมีจริง หากขอเปลี่ยนห้อง
+    if payload.room_id is not None:
+        room = db.query(models.Room).get(payload.room_id)
+        if not room:
+            raise HTTPException(status_code=404, detail="Room not found")
+
+    if payload.title is not None:       m.title = payload.title
+    if payload.date is not None:        m.date = payload.date
+    if payload.start_time is not None:  m.start_time = payload.start_time
+    if payload.end_time is not None:    m.end_time = payload.end_time
+    if payload.room_id is not None:     m.room_id = payload.room_id
+
+    db.commit(); db.refresh(m)
+    return m
+
+@router.delete("/{meeting_id}")
+def delete_meeting(meeting_id: int, db: Session = Depends(get_db)):
+    m = db.query(models.Meeting).get(meeting_id)
+    if not m:
+        raise HTTPException(status_code=404, detail="Meeting not found")
+    db.delete(m)
+    db.commit()
+    return {"ok": True}
